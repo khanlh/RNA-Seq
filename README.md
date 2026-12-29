@@ -67,3 +67,14 @@ Quick install with Conda:
 conda create -n rnaseq \
   fastp hisat2 subread samtools bcftools -c bioconda -c conda-forge
 conda activate rnaseq
+```
+
+---
+
+## Run
+
+```bash
+nextflow run main.nf --data_dir /absolute/path/to/project
+```
+
+`--data_dir` (default: `data/` in the current folder) must contain `fastq/` (`*_1.fastq.gz` and `*_2.fastq.gz`), `ref_genome/` and `adapters/`. Results are written to the same folder. To use other reference files, set `--ref_index`, `--ref_genome`, `--gtf_file` and `--trimmomatic_adapters`.

@@ -1,5 +1,4 @@
 nextflow.enable.dsl=2
-params.input_dir = "/home/khanle/Documents/catfish/rna_seq/PRJNA902092/fastq"
 
 workflow {
     Channel
@@ -68,12 +67,12 @@ process bcftools_call {
 
     script:
     """
-    # Index BAM nếu chưa có .bai
+    # Index the BAM if there is no .bai yet
     if [ ! -f ${bam}.bai ]; then
         samtools index $bam
     fi
 
-    # Gọi biến thể
+    # Call variants
     bcftools mpileup -Ou -f ${params.ref_genome} --threads ${task.cpus} $bam | \
       bcftools call -mv -Oz -o ${sample_id}.vcf.gz
 
