@@ -19,10 +19,9 @@ The general workflow:
 
 ## 2. Pipeline Steps  
 
-### a. Quality Control & Trimming – Fastp  
-- Removes adapters, low-quality bases, or Ns.  
-- Uses **sliding window filtering** and quality distribution.  
-- Generates QC reports (HTML, JSON).  
+### a. Quality Control & Trimming – Trimmomatic  
+- Removes adapters and low-quality bases.  
+- Uses **sliding window filtering** (`SLIDINGWINDOW:4:20`) and drops reads shorter than 70 bp.  
 
 ### b. Alignment – HISAT2  
 - Aligns reads to a reference genome.  
@@ -57,7 +56,7 @@ $$
 
 - [Nextflow](https://www.nextflow.io/) ≥ 22.10.0  
 - Tools available in the PATH:  
-  - fastp  
+  - trimmomatic  
   - hisat2  
   - subread (featureCounts)  
   - samtools, bcftools  
@@ -65,7 +64,7 @@ $$
 Quick install with Conda:  
 ```bash
 conda create -n rnaseq \
-  fastp hisat2 subread samtools bcftools -c bioconda -c conda-forge
+  trimmomatic hisat2 subread samtools bcftools -c bioconda -c conda-forge
 conda activate rnaseq
 ```
 
