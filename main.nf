@@ -1,5 +1,4 @@
 nextflow.enable.dsl=2
-params.input_dir = "/home/khanle/Documents/catfish/rna_seq/PRJNA902092/fastq"
 
 workflow {
     Channel
@@ -28,7 +27,7 @@ process trimmomatic_trim {
     def (r1, r2) = reads
     """
     mkdir -p ${params.trim_dir}
-    trimmomatic PE -threads ${task.cpus} \
+    trimmomatic PE -phred33 -threads ${task.cpus} \
       $r1 $r2 \
       ${sample_id}_1_paired.fastq.gz ${sample_id}_1_unpaired.fastq.gz \
       ${sample_id}_2_paired.fastq.gz ${sample_id}_2_unpaired.fastq.gz \
@@ -68,12 +67,12 @@ process bcftools_call {
 
     script:
     """
-    # Index BAM nếu chưa có .bai
+    # Index the BAM if there is no .bai yet
     if [ ! -f ${bam}.bai ]; then
         samtools index $bam
     fi
 
-    # Gọi biến thể
+    # Call variants
     bcftools mpileup -Ou -f ${params.ref_genome} --threads ${task.cpus} $bam | \
       bcftools call -mv -Oz -o ${sample_id}.vcf.gz
 
@@ -95,7 +94,7 @@ process featurecounts {
 
     script:
     """
-    featureCounts -p -T ${task.cpus} -t exon -g gene_id \
+    featureCounts -p --countReadPairs -T ${task.cpus} -t exon -g gene_id \
       -a ${params.gtf_file} -o ${sample_id}_counts.txt $bam
     """
 }
